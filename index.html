@@ -630,10 +630,502 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);}
 .dropdown-sub a:last-child{border-bottom:none;}
 .dropdown-sub a:hover{background:var(--sky);color:var(--navy);padding-left:20px;}
 .dropdown-sub svg{width:17px;height:17px;flex-shrink:0;}
+/* ===== INNOVATHON 2.0 POPUP (v2) ===== */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+.ivp-overlay{position:fixed;inset:0;z-index:5000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,6,14,.78);backdrop-filter:blur(8px);}
+.ivp-overlay.show{display:flex;}
+.ivp-card{position:relative;width:100%;max-width:780px;max-height:94vh;overflow:hidden auto;border-radius:22px;color:#fff;font-family:'Inter',sans-serif;
+  background:radial-gradient(circle at 85% 20%,rgba(255,122,0,.22),transparent 45%),radial-gradient(circle at 10% 0%,rgba(30,100,255,.18),transparent 45%),#0a101c;
+  border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 100px rgba(0,0,0,.65);animation:ivpPop .5s cubic-bezier(.2,.9,.25,1.1);}
+@keyframes ivpPop{from{opacity:0;transform:translateY(28px) scale(.95);}to{opacity:1;transform:none;}}
+.ivp-close{position:absolute;top:14px;right:14px;z-index:5;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;font-size:14px;cursor:pointer;transition:background .2s,transform .25s;}
+.ivp-close:hover{background:rgba(255,255,255,.2);transform:rotate(90deg);}
+
+.ivp-main{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;}
+.ivp-left{padding:32px 10px 22px 32px;}
+.ivp-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.ivp-pill{font-size:11.5px;font-weight:600;padding:6px 13px;border-radius:30px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);}
+.ivp-pill.o{background:#ff7a00;border-color:#ff7a00;color:#fff;}
+.ivp-kicker{font-size:11px;font-weight:700;letter-spacing:3px;color:#ff7a00;margin-bottom:6px;}
+.ivp-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:54px;line-height:.98;letter-spacing:.3px;text-transform:uppercase;}
+.ivp-title span{color:#ff7a00;}
+.ivp-tag{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;margin:8px 0 8px;}
+.ivp-sub{font-size:13px;line-height:1.65;color:rgba(255,255,255,.68);margin-bottom:18px;max-width:380px;}
+
+.ivp-btns{display:flex;flex-wrap:wrap;gap:10px;}
+.ivp-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:10px;font-size:13.5px;font-weight:700;text-decoration:none;color:#fff;transition:transform .2s,box-shadow .2s,background .2s;}
+.ivp-btn:hover{transform:translateY(-3px);}
+.ivp-btn svg{width:20px;height:20px;flex-shrink:0;}
+.ivp-primary{background:#ff7a00;box-shadow:0 8px 22px rgba(255,122,0,.4);flex:1 1 100%;font-size:15px;padding:14px 18px;}
+.ivp-primary:hover{background:#ff8c24;box-shadow:0 12px 28px rgba(255,122,0,.55);}
+.ivp-ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);flex:1 1 auto;}
+.ivp-ghost:hover{background:rgba(255,255,255,.14);}
+.ivp-insta{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);flex:1 1 auto;}
+.ivp-insta:hover{border-color:#e1306c;box-shadow:0 8px 22px rgba(225,48,108,.35);}
+.ivp-wa{background:linear-gradient(135deg,#128c4a,#25d366);box-shadow:0 8px 22px rgba(37,211,102,.3);flex:1 1 100%;}
+
+.ivp-right{position:relative;align-self:stretch;display:flex;align-items:flex-end;justify-content:center;min-height:300px;}
+.ivp-right::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;bottom:30px;background:radial-gradient(circle,rgba(255,122,0,.45),rgba(30,100,255,.18) 55%,transparent 70%);}
+.ivp-mascot{position:relative;width:100%;max-width:260px;padding:20px 10px 0;animation:ivpFloat 3.2s ease-in-out infinite;}
+.ivp-mascot img{width:100%;display:block;filter:drop-shadow(0 14px 22px rgba(0,0,0,.55));}
+.ivp-fallback{display:none;font-size:110px;text-align:center;}
+@keyframes ivpFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+.ivp-count{display:flex;align-items:center;gap:22px;padding:14px 32px;border-top:1px solid rgba(255,255,255,.1);}
+.ivp-count-label{font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#ff7a00;line-height:1.4;}
+.ivp-time{display:flex;gap:18px;}
+.ivp-time div{text-align:center;min-width:44px;}
+.ivp-time b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:28px;line-height:1;}
+.ivp-time small{font-size:9.5px;letter-spacing:1px;color:rgba(255,255,255,.55);}
+
+.ivp-strip{display:grid;grid-template-columns:repeat(4,1fr);background:#ff7a00;}
+.ivp-strip div{padding:12px 14px;font-size:10px;letter-spacing:.8px;color:rgba(255,255,255,.85);border-right:1px solid rgba(255,255,255,.25);}
+.ivp-strip div:last-child{border-right:none;}
+.ivp-strip b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:17px;letter-spacing:.2px;color:#fff;margin-bottom:1px;}
+
+@media(max-width:680px){
+  .ivp-main{grid-template-columns:1fr;}
+  .ivp-left{padding:26px 22px 6px;}
+  .ivp-title{font-size:42px;}
+  .ivp-right{order:-1;min-height:190px;margin-top:14px;}
+  .ivp-mascot{max-width:170px;padding-top:6px;}
+  .ivp-right::before{width:190px;height:190px;bottom:10px;}
+  .ivp-sub{max-width:none;}
+  .ivp-count{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 22px;}
+  .ivp-strip{grid-template-columns:1fr 1fr;}
+  .ivp-strip div:nth-child(2){border-right:none;}
+  .ivp-strip div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.25);}
+}/* ===== LOGO (top-left) — no white bg, bigger ===== */
+.ivp-logo{
+  display:block;
+  background:none;
+  padding:0;
+  box-shadow:none;
+  border-radius:0;
+  margin-bottom:18px;
+}
+.ivp-logo img{
+  height:auto;
+  width:100%;
+  max-width:360px;
+  display:block;
+  filter:drop-shadow(0 0 10px rgba(80,140,255,.35));
+}
+@media(max-width:680px){
+  .ivp-logo img{max-width:240px;}
+}
+
+/* ===== MASCOT — BIGGER & TALLER ===== */
+.ivp-main{grid-template-columns:1.1fr .9fr;}
+.ivp-right{min-height:420px;}
+.ivp-right::before{width:340px;height:340px;bottom:40px;}
+.ivp-mascot{max-width:380px;padding:10px 6px 0;}
+.ivp-mascot img{width:100%;height:auto;max-height:440px;object-fit:contain;}
+
+/* ===== REGISTER | REGISTRATIONS ARE CLOSED ===== */
+.ivp-closed{
+  flex:1 1 100%;
+  gap:0;
+  padding:0;
+  overflow:hidden;
+  font-size:15px;
+  background:#1a1f2e;
+  border:1px solid rgba(255,255,255,.18);
+  cursor:default;
+  user-select:none;
+}
+.ivp-closed:hover{transform:none;}
+
+/* left half: Register (disabled look) */
+.ivp-closed-reg{
+  flex:1 1 50%;
+  text-align:center;
+  padding:14px 18px;
+  color:rgba(255,255,255,.55);
+  text-decoration:line-through;
+  cursor:not-allowed;
+  border-right:1px solid rgba(255,255,255,.25);
+}
+
+/* right half: Registrations are Closed (focus + alert) */
+.ivp-closed-msg{
+  flex:1 1 50%;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 18px;
+  background:linear-gradient(135deg,#a80000,#e60000);
+  cursor:pointer;
+  outline:none;
+  animation:ivpAlertPulse 1.5s ease-out infinite;
+  transition:filter .2s, box-shadow .2s;
+}
+.ivp-closed-msg:hover,
+.ivp-closed-msg:focus{
+  filter:brightness(1.15);
+  box-shadow:inset 0 0 0 2px #fff, 0 0 22px rgba(255,40,40,.8);
+}
+
+/* red blinking alert dot */
+.ivp-alert-dot{
+  width:11px;height:11px;border-radius:50%;
+  background:#fff;flex-shrink:0;
+  box-shadow:0 0 0 3px rgba(255,255,255,.35),0 0 12px 4px rgba(255,255,255,.8);
+  animation:ivpAlertBlink 1s ease-in-out infinite;
+}
+@keyframes ivpAlertPulse{
+  0%{box-shadow:0 0 0 0 rgba(230,0,0,.75);}
+  70%{box-shadow:0 0 0 14px rgba(230,0,0,0);}
+  100%{box-shadow:0 0 0 0 rgba(230,0,0,0);}
+}
+@keyframes ivpAlertBlink{
+  0%,100%{opacity:1;transform:scale(1);}
+  50%{opacity:.25;transform:scale(.7);}
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:680px){
+  .ivp-logo img{height:36px;}
+  .ivp-right{min-height:260px;}
+  .ivp-mascot{max-width:240px;}
+  .ivp-mascot img{max-height:280px;}
+  .ivp-closed{font-size:13px;}
+  .ivp-closed-reg,.ivp-closed-msg{padding:12px 10px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .ivp-closed-msg,.ivp-alert-dot{animation:none;}
+}/* ===== MASCOT — EXTRA LARGE ===== */
+.ivp-card{max-width:880px;}                 /* popup thoda chauda */
+.ivp-main{grid-template-columns:1fr 1fr;}   /* right side ko zyada jagah */
+.ivp-right{min-height:520px;overflow:visible;}
+.ivp-right::before{width:440px;height:440px;bottom:30px;}   /* glow bhi bada */
+.ivp-mascot{
+  max-width:none;
+  width:125%;               /* column se bahar tak failega, bada dikhega */
+  margin-right:-10%;
+  padding:0;
+}
+.ivp-mascot img{
+  width:100%;
+  height:auto;
+  max-height:560px;
+  object-fit:contain;
+}
+
+@media(max-width:680px){
+  .ivp-right{min-height:300px;}
+  .ivp-right::before{width:260px;height:260px;}
+  .ivp-mascot{width:100%;margin-right:0;max-width:320px;}
+  .ivp-mascot img{max-height:340px;}
+}
+/* ===== HEADER — INNOVATHON MINI WIDGET (compact, beside 360° badge) ===== */
+.search-wrap{position:relative;}
+
+.ivm-wrap{
+  position:absolute;
+  right:calc(100% + 12px);   /* badge ke bilkul left mein */
+  top:4px;                   /* badge ki line ke saath align */
+  width:96px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  text-decoration:none;
+}
+.ivm-mascot{height:46px;width:auto;display:block;object-fit:contain;}
+.ivm-logo{width:92px;height:auto;display:block;}
+
+/* jagah kam ho to widget chhupa do taaki tagline se na takraye */
+@media(max-width:1500px){
+  .ivm-wrap{display:none;}
+}/* ===== HERO — taller + full-photo (no crop) slides ===== */
+.hero{height:700px;}
+
+.slide.fit{background-image:none !important;background-color:#000040;}
+.slide.fit::before{
+  content:'';position:absolute;inset:-40px;
+  background:var(--img) center/cover no-repeat;
+  filter:blur(26px) brightness(.55);
+}
+/* photo ko beech mein chauda karo (controlled stretch) */
+.slide.fit::after{
+  content:'';
+  position:absolute;
+  inset:0;                              /* poori chaudai, blur gayab */
+  background:var(--img) center/100% 100% no-repeat;
+  z-index:0;
+}@media(max-width:700px){
+  .hero{height:420px;}
+}
+/* =====================================================================
+   MOBILE / TABLET FIXES
+   ===================================================================== */
+html,body{overflow-x:hidden;max-width:100%;}
+img{max-width:100%;}
+.nav-toggle{display:none;}
+.nav-burger{font-style:normal;}
+
+/* ---------- TABLET (<=1100px) ---------- */
+@media(max-width:1100px){
+  .header{padding:14px 22px;gap:14px;flex-wrap:wrap;justify-content:center;}
+  .header-center{order:3;flex:1 1 100%;padding:0;}
+  .tagline-main{font-size:30px;}
+  .search-wrap{flex:0 0 280px;width:280px;}
+  .nav-inner{padding:0 12px;overflow-x:auto;justify-content:flex-start;}
+  .nav-list>li>a{padding:14px 12px;font-size:13px;}
+}
+
+/* ---------- PHONE (<=768px) ---------- */
+@media(max-width:768px){
+
+  /* top bar */
+  .top-bar{flex-direction:column;align-items:flex-start;gap:6px;padding:8px 14px;}
+  .top-bar-links{flex-wrap:wrap;}
+  .top-bar-links a{padding:2px 10px;font-size:11.5px;}
+  .top-bar-links a:first-child{padding-left:0;}
+  .top-bar-right a.tb-campus{font-size:12px;}
+
+  /* header */
+  .header{flex-direction:column;align-items:center;padding:14px 14px 16px;gap:12px;}
+  .header-left{flex-direction:row;align-items:center;gap:12px;width:100%;}
+  .logo-img-wrap{width:72px;height:72px;}
+  .logo-brand{font-size:19px;}
+  .logo-univ-detail{font-size:10px;max-width:none;}
+  .logo-divider{display:none;}
+  .header-center{order:0;width:100%;padding:0;}
+  .tagline-main{font-size:24px;line-height:1.2;}
+  .tagline-sub{font-size:10px;letter-spacing:1px;text-align:center;}
+  .search-wrap{width:100%;flex:0 0 auto;max-width:420px;}
+  .explore360-btn{max-width:100%;}
+  .e360-face{white-space:normal;padding:8px 14px 9px;}
+  .e360-line{font-size:9px;}
+  .e360-dyd{font-size:14px;}
+  .search-results{width:100%;left:0;right:0;}
+  .ivm-wrap{display:none;}
+
+  /* navbar -> hamburger */
+  .navbar{position:relative;}
+  .nav-toggle{
+    display:flex;align-items:center;gap:10px;width:100%;
+    padding:13px 18px;background:#fff;border:none;cursor:pointer;
+    font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;color:var(--navy);
+  }
+  .nav-burger{display:block;position:relative;width:22px;height:2.5px;background:var(--navy);border-radius:2px;transition:background .2s;}
+  .nav-burger::before,.nav-burger::after{content:'';position:absolute;left:0;width:22px;height:2.5px;background:var(--navy);border-radius:2px;transition:transform .25s,top .25s;}
+  .nav-burger::before{top:-7px;}
+  .nav-burger::after{top:7px;}
+  .navbar.open .nav-burger{background:transparent;}
+  .navbar.open .nav-burger::before{top:0;transform:rotate(45deg);}
+  .navbar.open .nav-burger::after{top:0;transform:rotate(-45deg);}
+  .nav-toggle b{margin-left:4px;}
+  .nav-inner{display:none;padding:0;overflow:visible;border-top:1px solid var(--border);}
+  .navbar.open .nav-inner{display:block;max-height:75vh;overflow-y:auto;}
+  .nav-list{flex-direction:column;align-items:stretch;width:100%;}
+  .nav-list>li{width:100%;border-bottom:1px solid #eef2ff;}
+  .nav-list>li>a{padding:14px 18px;font-size:14.5px;justify-content:space-between;border-bottom:none;margin-bottom:0;}
+  .nav-list>li>a:hover,.nav-list>li:hover>a{background:#fff;}
+  /* dropdowns: tap-to-open instead of hover */
+  .nav-list>li:hover .dropdown{display:none;}
+  .nav-list>li.sub-open .dropdown{display:block;}
+  .dropdown,.nav-list>li:hover .dropdown{position:static;box-shadow:none;border:none;border-top:none;border-radius:0;background:#f6f8ff;min-width:0;}
+  .dropdown a{padding:12px 18px 12px 30px;}
+  .dropdown-sub{position:static;display:block;box-shadow:none;border:none;border-radius:0;background:#eef2ff;margin:0;min-width:0;}
+  .dropdown-sub a{padding-left:44px;}
+  .dropdown-submenu:hover .dropdown-sub{display:block;}
+  .nav-list>li.nav-achv{padding:8px 14px;}
+  .nav-list>li.nav-achv>a{justify-content:center;}
+  .nav-list>li>a.nav-wip-btn{margin:8px 14px;justify-content:center;width:auto;}
+
+  /* announcements */
+  .ann-label{padding:10px 12px;font-size:10px;letter-spacing:.5px;}
+  .ann-item{font-size:12px;padding:10px 18px;}
+  .ann-dropdown{width:calc(100vw - 20px);left:0;max-height:60vh;}
+
+  /* hero */
+  .hero{height:62vh;min-height:360px;max-height:480px;}
+  .slide-caption{padding:24px 18px 40px;gap:6px;}
+  .slide-tagline{font-size:20px;line-height:1.2;}
+  .slide-tagline-sub{font-size:12px;}
+  .hero-btn{width:34px;height:48px;font-size:20px;}
+  .hero-counter{top:10px;right:10px;font-size:11px;padding:3px 9px;}
+  .hero-dots{display:none;}
+  .slide.fit::after{background-size:contain;background-position:center;}
+  .slide.fit::before{filter:blur(18px) brightness(.5);}
+
+  /* intro */
+  .dyd-intro-section{padding:44px 0 40px;}
+  .dyd-intro-inner{padding:0 18px;}
+  .dyd-main-heading{font-size:30px;letter-spacing:1px;}
+  .dyd-intro-text{font-size:14.5px;line-height:1.75;text-align:left;}
+  .dyd-heading-wrap{margin-bottom:30px;}
+  .dyd-strip-wrap{margin:0 -18px;width:calc(100% + 36px);}
+  .dyd-strip-track img{height:150px;width:210px;}
+  .dyd-explore-btn{font-size:13.5px;padding:12px 24px;}
+
+  /* leadership */
+  .leader-section{padding:40px 0 48px;}
+  .leader-inner,.explore-inner,.prog-section-inner{padding:0 16px;}
+  .section-title{font-size:26px;}
+  .leader-quote{font-size:15px;}
+  .section-heading-row{margin-bottom:24px;}
+  .leader-cards-row{grid-template-columns:repeat(2,1fr);gap:12px;}
+  .ldr-name{font-size:12.5px;}
+
+  /* explore */
+  .explore-section{padding:40px 0 48px;}
+  .explore-grid{grid-template-columns:1fr;gap:16px;}
+  .exp-card.featured{grid-row:auto;}
+  .exp-card.featured .exp-img{min-height:220px;height:220px;flex:none;}
+
+  /* programmes */
+  .prog-section{padding:44px 0 52px;}
+  .prog-head-title{font-size:28px;}
+  .prog-head{margin-bottom:28px;}
+  .prog-split{border-radius:18px;min-height:0;}
+  .prog-tabs{padding:10px;gap:6px;}
+  .prog-tab{min-width:170px;padding:12px;gap:10px;}
+  .prog-tab-ico{width:38px;height:38px;font-size:17px;}
+  .prog-preview{padding:24px 18px;}
+  .prog-panel-top{flex-wrap:wrap;gap:8px;}
+  .prog-panel-title{font-size:27px;}
+  .prog-panel-desc{font-size:13.5px;line-height:1.7;}
+  .prog-highlights{gap:8px;}
+  .prog-panel-cta{width:100%;}
+
+  /* achievements */
+  .ach-section{padding:36px 14px 44px;}
+  .ach-header{flex-direction:column;align-items:flex-start;gap:14px;}
+  .ach-title{font-size:25px;}
+  .ach-card{min-width:240px;max-width:240px;}
+
+  /* footer */
+  .footer-inner{grid-template-columns:1fr;gap:30px;padding:40px 20px 24px;}
+  .footer-bottom{flex-direction:column;gap:8px;text-align:center;padding:14px 16px;}
+
+  /* contact modal */
+  .contact-modal{max-height:92vh;}
+
+  /* DISHA bot */
+  .disha-wrap{bottom:14px;right:12px;}
+  .disha-btn{width:52px;height:52px;}
+  .disha-btn-face{font-size:23px;}
+  .disha-label{font-size:9px;padding:3px 9px;}
+  .disha-panel{width:calc(100vw - 24px);right:12px;bottom:92px;max-height:65vh;}
+
+  /* Innovathon popup */
+  .ivp-overlay{padding:10px;align-items:flex-start;overflow-y:auto;}
+  .ivp-card{max-width:100%;max-height:none;margin:auto;border-radius:18px;}
+  .ivp-main{grid-template-columns:1fr !important;}
+  .ivp-left{padding:20px 18px 6px;}
+  .ivp-logo img{max-width:230px;height:auto;}
+  .ivp-title{font-size:38px;}
+  .ivp-tag{font-size:19px;}
+  .ivp-sub{max-width:none;}
+  .ivp-right{order:-1;min-height:230px !important;margin-top:0;overflow:hidden;}
+  .ivp-right::before{width:230px !important;height:230px !important;bottom:6px;}
+  .ivp-mascot{width:70% !important;max-width:230px !important;margin:0 auto !important;padding-top:34px;}
+  .ivp-mascot img{max-height:230px !important;}
+  .ivp-closed{flex-direction:row;font-size:13px;}
+  .ivp-btn.ivp-closed{display:flex;width:100%;padding:0;gap:0;}
+  .ivp-closed-reg,.ivp-closed-msg{flex:1 1 0;min-width:0;padding:12px 8px;}
+  .ivp-btn{padding:12px 14px;font-size:13px;}
+  .ivp-count{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 18px;}
+  .ivp-time{gap:12px;}
+  .ivp-strip{grid-template-columns:1fr 1fr;}
+  .ivp-strip div:nth-child(2){border-right:none;}
+  .ivp-strip div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.25);}
+}
+
+/* ---------- SMALL PHONE (<=400px) ---------- */
+@media(max-width:400px){
+  .tagline-main{font-size:21px;}
+  .slide-tagline{font-size:18px;}
+  .leader-cards-row{gap:10px;}
+  .ivp-title{font-size:33px;}
+  .ivp-time b{font-size:24px;}
+}
+
+@media(max-width:768px) and (prefers-reduced-motion:no-preference){
+  .tagline-main{animation:none;}
+}
 </style>
 </head>
 <body>
+<!-- INNOVATHON 2.0 POPUP (v2) -->
+<div class="ivp-overlay" id="ivpOverlay">
+  <div class="ivp-card">
+    <button class="ivp-close" id="ivpClose" aria-label="Close">✕</button>
 
+    <div class="ivp-main">
+      <div class="ivp-left">
+<div class="ivp-logo">
+  <img src="innovathon-logo.png" alt="Innovathon 2.0 – University of Jammu"/>
+</div>
+        <div class="ivp-pills">
+          <span class="ivp-pill">Offline • University of Jammu</span>
+          <span class="ivp-pill o">₹2,50,000 in prizes</span>
+        </div>
+        <div class="ivp-kicker">J&amp;K TECH &amp; INNOVATION SURGE 2026</div>
+        <div class="ivp-title">Innovathon 2.0 <span>@ JU</span></div>
+        <div class="ivp-tag">Registrations are CLOSED. See you at the Grand Finale!</div>
+<p class="ivp-sub">Registrations for Innovathon 2.0 are now closed.</p>
+        <div class="ivp-btns">
+          <div class="ivp-btn ivp-closed" role="alert" aria-live="assertive">
+  <span class="ivp-closed-reg">Register</span>
+  <span class="ivp-closed-msg" tabindex="0">
+    <span class="ivp-alert-dot"></span>Registrations are Closed
+  </span>
+</div>
+
+          <a class="ivp-btn ivp-ghost" href="https://innovathon2.webju.live/" target="_blank" rel="noopener">🌐 Visit Website</a>
+
+          <a class="ivp-btn ivp-insta" href="https://www.instagram.com/innovathon_ju?mdxt=MWJpcXhtOWhlYnV4MA==" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24">
+              <defs>
+                <radialGradient id="igGrad3" cx="30%" cy="107%" r="150%">
+                  <stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/>
+                  <stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/>
+                  <stop offset="90%" stop-color="#285AEB"/>
+                </radialGradient>
+              </defs>
+              <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igGrad3)"/>
+              <rect x="6.2" y="6.2" width="11.6" height="11.6" rx="3.5" fill="none" stroke="#fff" stroke-width="1.6"/>
+              <circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.6"/>
+              <circle cx="17" cy="6.9" r="1.05" fill="#fff"/>
+            </svg>
+            Instagram
+          </a>
+
+          <a class="ivp-btn ivp-wa" href="https://chat.whatsapp.com/HqVjOOYgEN4HcLNiltFL6x?s=cl&p=a&mlu=4&ilr=4" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Join our WhatsApp Group
+          </a>
+        </div>
+      </div>
+
+      <div class="ivp-right">
+        <div class="ivp-mascot">
+          <img src="innovathon-mascot.png" alt="Innovathon Mascot"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <div class="ivp-fallback">🤖</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ivp-count">
+      <div class="ivp-count-label">GRAND FINALE<br/>BEGINS IN</div>
+      <div class="ivp-time">
+        <div><b id="ivpD">00</b><small>DAYS</small></div>
+        <div><b id="ivpH">00</b><small>HOURS</small></div>
+        <div><b id="ivpM">00</b><small>MINUTES</small></div>
+        <div><b id="ivpS">00</b><small>SECONDS</small></div>
+      </div>
+    </div>
+
+    <div class="ivp-strip">
+      <div><b>17–18 Nov 2026</b>GRAND FINALE</div>
+      <div><b>3–4 Members</b>TEAM SIZE</div>
+      <div><b>University of Jammu</b>VENUE</div>
+      <div><b>₹2.5 Lakh</b>PRIZE POOL</div>
+    </div>
+  </div>
+</div>
 <!-- TOP BAR -->
 <div class="top-bar">
   <nav class="top-bar-links">
@@ -683,6 +1175,12 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);}
 
   <!-- RIGHT: badge (top) + search pane (below) -->
   <div class="search-wrap" id="searchWrap">
+  <a href="https://innovathon2.webju.live/" target="_blank" rel="noopener" class="ivm-wrap" title="Visit Innovathon 2.0 Website">
+    <img class="ivm-mascot" src="innovathon-mascot.png" alt="Innovathon Mascot"/>
+    <img class="ivm-logo" src="innovathon-logo.png" alt="Innovathon 2.0"/>
+  </a>
+
+  <!-- yahan se aage tumhara 360° badge wala <a class="explore360-btn"> same rahega -->
     <a href="https://university-360-tour-2g2j.vercel.app?_vercel_share=vRXeivhZ3qDT50rLFNKAl2jb7gj5HfCj/" target="_blank" class="explore360-btn">
       <span class="e360-shape"><span class="e360-face">
         <span class="e360-line">✦ Explore Jammu University Campus &amp;</span>
@@ -700,6 +1198,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);}
 </header>
 <!-- NAVBAR -->
 <nav class="navbar">
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><i class="nav-burger"></i><b>Menu</b></button>
   <div class="nav-inner">
    <ul class="nav-list">
 <li>
@@ -808,9 +1307,15 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);}
   <div class="ann-label" id="annLabelBtn">
     <span class="ann-dot"></span>Announcements <span class="ann-chevron">▾</span>
 
-    <div class="ann-dropdown" id="annDropdown">
-<a href="Make-a-Thon_26-02-10-2026-14꞉13.pdf" target="_blank">MAKE-A-THON'26 (Energy Hackathon 2026) — IIT Jammu</a>
-<a href="Skill_Development_Notice-02-10-2026-14꞉15.pdf" target="_blank">New Refresher Course on Communication — 9 Oct 2026</a>
+<div class="ann-dropdown" id="annDropdown">
+            <a href="dyd_buildathon.jpeg" target="_blank">DYD Buildathon — Open Innovation | 19 Oct 2026 (Batch 2024 &amp; 2025)</a>
+<a href="https://jkstartup.mietjmu.in/#jk-awards" target="_blank">MIET Jammu Startup Conclave — J&amp;K Startup Awards</a>
+      <a href="smvdu_ideathon.jpeg" target="_blank">IDEATHON — AI/ML Ideathon at SMVDU (Submission Deadline 5 Nov 2026)</a>
+      <a href="rbic_hackathon.jpeg" target="_blank">National RBIC Hackathon 1.0 — Open Call for Problem Statements (Deadline 31 Oct 2026)</a>
+      <a href="notice_dinesh_singh.jpeg" target="_blank">Notice: Interaction with Prof. Dinesh Singh, Vice Chairman JKHEC — 4 Nov 2026</a>
+      <a href="notice_refresher_27oct.jpeg" target="_blank">Notice: Refresher Course for Sem 5 &amp; 7 — 27 Oct 2026</a>
+      <a href="Make-a-Thon_26-02-10-2026-14꞉13.pdf" target="_blank">MAKE-A-THON'26 (Energy Hackathon 2026) — IIT Jammu</a>
+      <a href="Skill_Development_Notice-02-10-2026-14꞉15.pdf" target="_blank">New Refresher Course on Communication — 9 Oct 2026</a>
       <a href="sem_V_batch24_timetable.pdf" target="_blank">B.Tech Semester 5 Time Table</a>
       <a href="btech_semVII_.pdf" target="_blank">B.Tech Semester 7 Time Table</a>
       <a href="BBA_Semester_5_TT-18-09-2026-02꞉03.pdf" target="_blank">B.B.A Semester 5 Time Table</a>
@@ -824,77 +1329,41 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);}
 
   <div class="ann-ticker">
     <div class="ann-track" id="ticker">
-<a href="Make-a-Thon_26-02-10-2026-14꞉13.pdf" target="_blank" class="ann-item ann-hot">
-  <span class="tag tag-hot">New</span>
-  MAKE-A-THON'26 (Energy Hackathon 2026) — IIT Jammu
-</a>
 
-<a href=Skill_Development_Notice-02-10-2026-14꞉15.pdf" target="_blank" class="ann-item ann-hot">
-  <span class="tag tag-hot">New</span>
-  New Refresher Course on Communication for 5th and 7th Semester— 9 Oct 2026
+      <!-- ===== SET 1 ===== -->
+      <a href="dyd_buildathon.jpeg" target="_blank" class="ann-item ann-hot"><span class="tag tag-hot">New</span>DYD Buildathon — Open Innovation | 19 Oct 2026 | Prize: Ticket to innovathon 2.0</a>
+      <a href="https://jkstartup.mietjmu.in/#jk-awards" target="_blank" class="ann-item ann-hot"><span class="tag tag-hot">New</span>MIET Jammu Startup Conclave — J&amp;K Startup Awards</a>
+      <a href="smvdu_ideathon.jpeg" target="_blank" class="ann-item ann-hot"><span class="tag tag-hot">New</span>IDEATHON — AI/ML Ideathon at SMVDU (Submission Deadline 5 Nov 2026)</a>
+      <a href="rbic_hackathon.jpeg" target="_blank" class="ann-item ann-hot"><span class="tag tag-hot">New</span>National RBIC Hackathon 1.0 — Open Call for Problem Statements</a>
+      <a href="notice_dinesh_singh.jpeg" target="_blank" class="ann-item ann-hot"><span class="tag tag-hot">New</span>Notice: Interaction with Prof. Dinesh Singh, Vice Chairman JKHEC — 4 Nov 2026</a>
+      <a href="notice_refresher_27oct.jpeg" target="_blank" class="ann-item ann-hot"><span class="tag tag-hot">New</span>Notice: Refresher Course for Sem 5 &amp; 7 — 27 Oct 2026</a>
 
-</a>
-      <a href="btech_semVII_.pdf" class="ann-item">
-        <span class="tag tag-new">New</span>
-        Time Table for B.Tech Semester 7
-      </a>
+      <a href="Make-a-Thon_26-02-10-2026-14꞉13.pdf" target="_blank" class="ann-item"><span class="tag tag-new">New</span>MAKE-A-THON'26 (Energy Hackathon 2026) — IIT Jammu</a>
+      <a href="Skill_Development_Notice-02-10-2026-14꞉15.pdf" target="_blank" class="ann-item"><span class="tag tag-new">New</span>New Refresher Course on Communication for 5th and 7th Semester — 9 Oct 2026</a>
+      <a href="btech_semVII_.pdf" class="ann-item"><span class="tag tag-new">New</span>Time Table for B.Tech Semester 7</a>
+      <a href="B.BBA time table sem 7.pdf" class="ann-item"><span class="tag tag-new">New</span>Time Table for B.B.A Semester 7</a>
+      <a href="BBA_Semester_5_TT-18-09-2026-02꞉03.pdf" class="ann-item"><span class="tag tag-new">New</span>Time Table for B.B.A Semester 5</a>
+      <a href="sem_V_batch24_timetable.pdf" class="ann-item"><span class="tag tag-new">New</span>Time Table for B.Tech Semester 5</a>
+      <a href="#programmes" class="ann-item"><span class="tag tag-new">New</span>Introducing BA Programmes</a>
 
-      <a href="B.BBA time table sem 7.pdf" class="ann-item">
-        <span class="tag tag-new">New</span>
-        Time Table for B.B.A Semester 7
-      </a>
+      <!-- ===== SET 2 (repeat for continuous loop) ===== -->
+      <a href="dyd_buildathon.jpeg" target="_blank" class="ann-item ann-hot"><span class="tag tag-hot">New</span>DYD Buildathon — Open Innovation | 19 Oct 2026 | Prize: Ticket to innovathon 2.0</a>
+      <a href="https://jkstartup.mietjmu.in/#jk-awards" target="_blank" class="ann-item ann-hot"><span class="tag tag-hot">New</span>MIET Jammu Startup Conclave — J&amp;K Startup Awards</a>
+      <a href="smvdu_ideathon.jpeg" target="_blank" class="ann-item ann-hot"><span class="tag tag-hot">New</span>IDEATHON — AI/ML Ideathon at SMVDU (Submission Deadline 5 Nov 2026)</a>
+      <a href="rbic_hackathon.jpeg" target="_blank" class="ann-item ann-hot"><span class="tag tag-hot">New</span>National RBIC Hackathon 1.0 — Open Call for Problem Statements</a>
+      <a href="notice_dinesh_singh.jpeg" target="_blank" class="ann-item ann-hot"><span class="tag tag-hot">New</span>Notice: Interaction with Prof. Dinesh Singh, Vice Chairman JKHEC — 4 Nov 2026</a>
+      <a href="notice_refresher_27oct.jpeg" target="_blank" class="ann-item ann-hot"><span class="tag tag-hot">New</span>Notice: Refresher Course for Sem 5 &amp; 7 — 27 Oct 2026</a>
 
-      <a href="BBA_Semester_5_TT-18-09-2026-02꞉03.pdf" class="ann-item">
-        <span class="tag tag-new">New</span>
-        Time Table for B.B.A Semester 5
-      </a>
-
-      <a href="sem_V_batch24_timetable.pdf" class="ann-item">
-        <span class="tag tag-new">New</span>
-        Time Table for B.Tech Semester 5
-      </a>
-
-      <!-- Scrolls to Programmes section -->
-      <a href="#programmes" class="ann-item">
-        <span class="tag tag-new">New</span>
-        Introducing BA Programmes
-      </a>
-
-      <!-- Repeat for continuous ticker -->
-      <a href="Make-a-Thon_26-02-10-2026-14꞉13.pdf" target="_blank" class="ann-item ann-hot">
-  <span class="tag tag-hot">New</span>
-  MAKE-A-THON'26 (Energy Hackathon 2026) — IIT Jammu
-</a>
-
-<a href="Skill_Development_Notice-02-10-2026-14꞉15.pdf" target="_blank" class="ann-item ann-hot">
-  <span class="tag tag-hot">New</span>
-  New Refresher Course on Communication for 5th and 7th Semester— 9 Oct 2026
-</a><a href="btech_semVII_.pdf" class="ann-item">
-        <span class="tag tag-new">New</span>
-        Time Table for B.Tech Semester 7
-      </a>
-
-      <a href="B.BBA time table sem 7.pdf" class="ann-item">
-        <span class="tag tag-new">New</span>
-        Time Table for B.B.A Semester 7
-      </a>
-
-      <a href="BBA_Semester_5_TT-18-09-2026-02꞉03.pdf" class="ann-item">
-        <span class="tag tag-new">New</span>
-        Time Table for B.B.A Semester 5
-      </a>
-
-      <a href="sem_V_batch24_timetable.pdf" class="ann-item">
-        <span class="tag tag-new">New</span>
-        Time Table for B.Tech Semester 5
-      </a>
-
-      <a href="#programmes" class="ann-item">
-        <span class="tag tag-new">New</span>
-        Introducing BA Programmes
-      </a>
+      <a href="Make-a-Thon_26-02-10-2026-14꞉13.pdf" target="_blank" class="ann-item"><span class="tag tag-new">New</span>MAKE-A-THON'26 (Energy Hackathon 2026) — IIT Jammu</a>
+      <a href="Skill_Development_Notice-02-10-2026-14꞉15.pdf" target="_blank" class="ann-item"><span class="tag tag-new">New</span>New Refresher Course on Communication for 5th and 7th Semester — 9 Oct 2026</a>
+      <a href="btech_semVII_.pdf" class="ann-item"><span class="tag tag-new">New</span>Time Table for B.Tech Semester 7</a>
+      <a href="B.BBA time table sem 7.pdf" class="ann-item"><span class="tag tag-new">New</span>Time Table for B.B.A Semester 7</a>
+      <a href="BBA_Semester_5_TT-18-09-2026-02꞉03.pdf" class="ann-item"><span class="tag tag-new">New</span>Time Table for B.B.A Semester 5</a>
+      <a href="sem_V_batch24_timetable.pdf" class="ann-item"><span class="tag tag-new">New</span>Time Table for B.Tech Semester 5</a>
+      <a href="#programmes" class="ann-item"><span class="tag tag-new">New</span>Introducing BA Programmes</a>
 
     </div>
+</div>
   </div>
 </div>
 <!-- HERO SLIDER -->
@@ -904,12 +1373,189 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);}
     <div class="hero-progress-fill" id="progressFill"></div>
   </div>
 
-  <div id="heroCounter" class="hero-counter">1 / 12</div>
+  <div id="heroCounter" class="hero-counter">1 / 27</div>
 
   <div class="slides" id="slides">
 
+    <!-- ========== NEW BATCH (9) ========== -->
+
+    <!-- N1 — DIGNITARY INTERACTION -->
+    <div class="slide active fit" style="--img:url('dignitary-interaction.jpeg')">
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <h2 class="slide-tagline">
+  Mr. Narayan Choudhary from Design Your Degree<br/>
+  <em>Selected for ‘Know Your Leader’ Programme</em>
+</h2>
+
+      </div>
+    </div>
+
+    <!-- N2 — TEAM SAVERA -->
+    <div class="slide fit" style="--img:url('team-savera.jpeg')">
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <h2 class="slide-tagline">
+          Team Savera<br/><em>at the Internal Hackathon </em>
+        </h2>
+        
+      </div>
+    </div>
+
+    <!-- N3 — GOLDEN TICKET 1 -->
+    <div class="slide fit" style="--img:url('golden-ticket-1.jpeg')">
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <h2 class="slide-tagline">
+          Golden Ticket to Innovathon 2.0<br/><em>Awarded to the DYD Buildathon Winners</em>
+        </h2>
+
+      </div>
+    </div>
+
+    <!-- N4 — GOLDEN TICKET 2 -->
+    <div class="slide fit" style="--img:url('golden-ticket-2.jpeg')">
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <h2 class="slide-tagline">
+          The Golden Ticket Moment<br/><em>Innovathon 2.0 — DYD Buildathon</em>
+        </h2>
+        
+      </div>
+    </div>
+
+    <!-- N5 — GOLDEN TICKET 3 -->
+    <div class="slide fit" style="--img:url('golden-ticket-3.jpeg')">
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <h2 class="slide-tagline">
+          Earning the Ticket<br/><em>to Innovathon 2.0</em>
+        </h2>
+       
+      </div>
+    </div>
+
+    <!-- N6 — BUILDATHON TEAMS -->
+    <div class="slide fit" style="--img:url('buildathon-1.jpeg')">
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <h2 class="slide-tagline">
+          Ideas in Motion<br/><em>DYD Buildathon</em>
+        </h2>
+        
+      </div>
+    </div>
+
+    <!-- N7 — BUILDATHON HARDWARE -->
+    <div class="slide fit" style="--img:url('buildathon-2.jpeg')">
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <h2 class="slide-tagline">
+          Mentors and Students<br/><em>Building Hardware Prototypes at the Buildathon</em>
+        </h2>
+        
+      </div>
+    </div>
+
+    <!-- N8 — INNOVATHON 1.0 -->
+    <div class="slide fit" style="--img:url('innovathon1-tourism.jpeg')">
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <h2 class="slide-tagline">
+          Innovathon 1.0 @ JU<br/><em>Tech-Enabled Tourism — 16–17 February 2026</em>
+        </h2>
+        <p class="slide-tagline-sub">
+         students in action at the University of Jammu
+        </p>
+      </div>
+    </div>
+
+    <!-- N9 — CEO UNDER FIRE X -->
+    <div class="slide fit" style="--img:url('ceo-under-fire.jpeg')">
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <h2 class="slide-tagline">
+          Students of Design Your Degree<br/><em>at CEO Under Fire X, Chandigarh University</em>
+        </h2>
+        <p class="slide-tagline-sub">
+                  </p>
+      </div>
+    </div>
+
+    <!-- ========== PREVIOUS BATCH (6) ========== -->
+
+    <!-- P1 — AI SHORT FILM -->
+    <div class="slide fit" style="--img:url('ai-film.jpeg')">
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <h2 class="slide-tagline">
+          Students of Design Your Degree<br/><em>AI Short Film Making Competition 2026</em>
+        </h2>
+        
+      </div>
+    </div>
+
+    <!-- P2 — IIMA AI SUMMER RESIDENCY -->
+    <div class="slide fit" style="--img:url('iima-ai-residency.jpeg')">
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <h2 class="slide-tagline">
+          Design Your Degree student<br/><em>AI Summer Residency at IIM Ahmedabad (IIMA Ventures)</em>
+        </h2>
+        
+      </div>
+    </div>
+
+    <!-- P3 — EDP T-HUB -->
+    <div class="slide fit" style="--img:url('edp-thub.jpeg')">
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <h2 class="slide-tagline">
+          Team Dophar<br/><em>EDP on Innovation &amp; Entrepreneurship — SIIEDC × T-Hub</em>
+        </h2>
+        
+      </div>
+    </div>
+
+    <!-- P4 — LOK SABHA SECRETARIAT -->
+    <div class="slide fit" style="--img:url('lok-sabha.jpeg')">
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <h2 class="slide-tagline">
+          Design Your Degree student at<br/><em>Parliament House Complex, New Delhi</em>
+        </h2>
+        <p class="slide-tagline-sub">
+          Know Your Leader — Lok Sabha Secretariat (PRIDE), 31 October 2026
+        </p>
+      </div>
+    </div>
+
+    <!-- P5 — VIKRANT UNIVERSITY HACKATHON -->
+    <div class="slide fit" style="--img:url('vikrant-hackathon.jpeg')">
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <h2 class="slide-tagline">
+          Students of Design Your Degree<br/><em>Best Presentation Award at Vikrant University Hackathon</em>
+        </h2>
+       
+      </div>
+    </div>
+
+    <!-- P6 — MIND SPARK 2026 -->
+    <div class="slide fit" style="--img:url('mindspark.jpeg')">
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <h2 class="slide-tagline">
+          Mind Spark 2026<br/><em>Design Your Degree — Think · Create · Innovate</em>
+        </h2>
+        
+      </div>
+    </div>
+
+    <!-- ========== ORIGINAL SLIDES (12) ========== -->
+
     <!-- IMAGE 1 -->
-    <div class="slide active" style="background-image:url('p1.jpeg')">
+    <div class="slide" style="background-image:url('p1.jpeg')">
       <div class="slide-overlay"></div>
       <div class="slide-caption">
         <h2 class="slide-tagline">
@@ -939,13 +1585,12 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);}
       <div class="slide-overlay"></div>
       <div class="slide-caption">
         <h2 class="slide-tagline">
-  Students of Design Your Degree <br/>
-  <em>Win First Runner-Up in Smart Solution Exhibition 2.0, Ekatva 2026 at Shri Mata Vaishno Devi Univeristy</em>
-</h2>
-
-<p class="slide-tagline-sub">
-  A proud achievement showcasing the creativity and innovation of our students.
-</p>
+          Students of Design Your Degree <br/>
+          <em>Win First Runner-Up in Smart Solution Exhibition 2.0, Ekatva 2026 at Shri Mata Vaishno Devi University</em>
+        </h2>
+        <p class="slide-tagline-sub">
+          A proud achievement showcasing the creativity and innovation of our students.
+        </p>
       </div>
     </div>
 
@@ -954,11 +1599,11 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);}
       <div class="slide-overlay"></div>
       <div class="slide-caption">
         <h2 class="slide-tagline">
-  Students and Mentors <br/><em>Representing the Design Your Degree Stall in Goonj 2026 at the University of Jammu</em>
-</h2>
-<p class="slide-tagline-sub">
-Celebrating creativity, collaboration, and innovation
-</p>
+          Students and Mentors <br/><em>Representing the Design Your Degree Stall in Goonj 2026 at the University of Jammu</em>
+        </h2>
+        <p class="slide-tagline-sub">
+          Celebrating creativity, collaboration, and innovation
+        </p>
       </div>
     </div>
 
@@ -966,12 +1611,12 @@ Celebrating creativity, collaboration, and innovation
     <div class="slide" style="background-image:url('p5.jpeg')">
       <div class="slide-overlay"></div>
       <div class="slide-caption">
-      <h2 class="slide-tagline">
-  A Week-Long Workshop on <br/><em>Neurofusion</em>
-</h2>
-<p class="slide-tagline-sub">
-  Attended by Students of Design Your Degree
-</p>
+        <h2 class="slide-tagline">
+          A Week-Long Workshop on <br/><em>Neurofusion</em>
+        </h2>
+        <p class="slide-tagline-sub">
+          Attended by Students of Design Your Degree
+        </p>
       </div>
     </div>
 
@@ -1009,7 +1654,7 @@ Celebrating creativity, collaboration, and innovation
           Students of Design Your Degree<br/><em>at IIT Bombay</em>
         </h2>
         <p class="slide-tagline-sub">
-         Inculcating and fostering innovation, creativity, and a spirit of learning
+          Inculcating and fostering innovation, creativity, and a spirit of learning
         </p>
       </div>
     </div>
@@ -1046,7 +1691,6 @@ Celebrating creativity, collaboration, and innovation
       <div class="slide-caption">
         <h2 class="slide-tagline">
           Team AnubhavX won Second Prize at Innovothon,<br/><em>National Level Hackathon 2026</em>
-       
         </h2>
         <p class="slide-tagline-sub">
           Setting benchmarks. Raising the bar. Every single day.
@@ -1059,12 +1703,12 @@ Celebrating creativity, collaboration, and innovation
       <div class="slide-overlay"></div>
       <div class="slide-caption">
         <h2 class="slide-tagline">
-  Students of Design Your Degree<br/>
-  <em>Interact with the Hon’ble Lieutenant Governor of Jammu & Kashmir</em>
-</h2>
-<p class="slide-tagline-sub">
-  At Raj Bhavan, Jammu & Kashmir
-</p>
+          Students of Design Your Degree<br/>
+          <em>Interact with the Hon’ble Lieutenant Governor of Jammu &amp; Kashmir</em>
+        </h2>
+        <p class="slide-tagline-sub">
+          At Raj Bhavan, Jammu &amp; Kashmir
+        </p>
       </div>
     </div>
 
@@ -1209,6 +1853,8 @@ Celebrating creativity, collaboration, and innovation
       </div>
     </div>
     <div class="explore-grid">
+
+      <!-- 1 — FEATURED -->
       <div class="exp-card featured">
         <div class="exp-card-strip"></div>
         <div class="exp-img">
@@ -1222,6 +1868,8 @@ Celebrating creativity, collaboration, and innovation
           <div class="exp-desc">Students and mentors learning together in an open, inclusive environment. DYD fosters a culture where every voice matters and every idea finds a platform.</div>
         </div>
       </div>
+
+      <!-- 2 -->
       <div class="exp-card">
         <div class="exp-card-strip" style="background:linear-gradient(90deg,#006633,#44aa66);"></div>
         <div class="exp-img" style="background:linear-gradient(135deg,#cce8cc,#aad4aa);">
@@ -1235,6 +1883,8 @@ Celebrating creativity, collaboration, and innovation
           <div class="exp-desc">Dedicated mentors guiding multidisciplinary cohorts at every step.</div>
         </div>
       </div>
+
+      <!-- 3 -->
       <div class="exp-card">
         <div class="exp-card-strip" style="background:linear-gradient(90deg,#c87800,#ffaa44);"></div>
         <div class="exp-img" style="background:linear-gradient(135deg,#f0ddc0,#e4c898);">
@@ -1248,6 +1898,8 @@ Celebrating creativity, collaboration, and innovation
           <div class="exp-desc">Experiencing cutting-edge research labs and industry setups first-hand.</div>
         </div>
       </div>
+
+      <!-- 4 -->
       <div class="exp-card">
         <div class="exp-card-strip" style="background:linear-gradient(90deg,#5500bb,#8844ee);"></div>
         <div class="exp-img" style="background:linear-gradient(135deg,#d8ccf0,#bca8e4);">
@@ -1261,6 +1913,8 @@ Celebrating creativity, collaboration, and innovation
           <div class="exp-desc">Well-equipped labs fostering digital skills and technical excellence.</div>
         </div>
       </div>
+
+      <!-- 5 -->
       <div class="exp-card">
         <div class="exp-card-strip" style="background:linear-gradient(90deg,#006688,#22aacc);"></div>
         <div class="exp-img" style="background:linear-gradient(135deg,#c8e4ec,#a0c8d8);">
@@ -1274,6 +1928,8 @@ Celebrating creativity, collaboration, and innovation
           <div class="exp-desc">Interactive workshops by industry leaders building real-world competencies.</div>
         </div>
       </div>
+
+      <!-- 6 -->
       <div class="exp-card">
         <div class="exp-card-strip" style="background:linear-gradient(90deg,#990044,#cc4488);"></div>
         <div class="exp-img" style="background:linear-gradient(135deg,#f0cce0,#e0a8c8);">
@@ -1287,6 +1943,8 @@ Celebrating creativity, collaboration, and innovation
           <div class="exp-desc">Prototyping and building startups inside the SIIEDC Innovation Lab, UoJ.</div>
         </div>
       </div>
+
+      <!-- 7 -->
       <div class="exp-card">
         <div class="exp-card-strip" style="background:linear-gradient(90deg,#664400,#cc8800);"></div>
         <div class="exp-img" style="background:linear-gradient(135deg,#f0e4c0,#e4cc88);">
@@ -1300,6 +1958,8 @@ Celebrating creativity, collaboration, and innovation
           <div class="exp-desc">From astronomy posters to tech demos — DYD students present boldly.</div>
         </div>
       </div>
+
+      <!-- 8 -->
       <div class="exp-card">
         <div class="exp-card-strip" style="background:linear-gradient(90deg,#004488,#2266cc);"></div>
         <div class="exp-img" style="background:linear-gradient(135deg,#c8d8f0,#a0bce4);">
@@ -1313,6 +1973,8 @@ Celebrating creativity, collaboration, and innovation
           <div class="exp-desc">Representing interdisciplinary learning at national education expos.</div>
         </div>
       </div>
+
+      <!-- 9 -->
       <div class="exp-card">
         <div class="exp-card-strip" style="background:linear-gradient(90deg,#660022,#cc2244);"></div>
         <div class="exp-img" style="background:linear-gradient(135deg,#f0c8cc,#e4a0a8);">
@@ -1326,10 +1988,87 @@ Celebrating creativity, collaboration, and innovation
           <div class="exp-desc">Students exploring cutting-edge digital forensics tools at professional expos.</div>
         </div>
       </div>
+
+      <!-- ===== NEW CARDS ===== -->
+
+      <!-- 10 — GOLDEN TICKET -->
+      <div class="exp-card">
+        <div class="exp-card-strip" style="background:linear-gradient(90deg,#b8860b,#ffd54a);"></div>
+        <div class="exp-img" style="background:linear-gradient(135deg,#f0e4c0,#e4cc88);">
+          <img src="golden-ticket-1.jpeg" alt="Golden Ticket Innovathon 2.0" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="exp-img-bg" style="display:none;">🎟️</div>
+          <div class="exp-overlay"></div>
+          <div class="exp-cat-pill" style="background:#b8860b;">Buildathon</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">Golden Ticket to Innovathon 2.0</div>
+          <div class="exp-desc">DYD Buildathon winners earning their place on the Innovathon 2.0 stage.</div>
+        </div>
+      </div>
+
+      <!-- 11 — TEAM SAVERA / INTERNAL HACKATHON -->
+      <div class="exp-card">
+        <div class="exp-card-strip" style="background:linear-gradient(90deg,#006688,#22aacc);"></div>
+        <div class="exp-img" style="background:linear-gradient(135deg,#c8e4ec,#a0c8d8);">
+          <img src="team-savera.jpeg" alt="Team Savera Internal Hackathon" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="exp-img-bg" style="display:none;">💡</div>
+          <div class="exp-overlay"></div>
+          <div class="exp-cat-pill" style="background:#006688;">Hackathon</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">Internal Hackathon @ SIIEDC</div>
+          <div class="exp-desc">Teams like Savera turning ideas into working prototypes in the Computer Lab.</div>
+        </div>
+      </div>
+
+      <!-- 12 — BUILDATHON HARDWARE -->
+      <div class="exp-card">
+        <div class="exp-card-strip" style="background:linear-gradient(90deg,#5500bb,#8844ee);"></div>
+        <div class="exp-img" style="background:linear-gradient(135deg,#d8ccf0,#bca8e4);">
+          <img src="buildathon-2.jpeg" alt="Mentors and students building hardware" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="exp-img-bg" style="display:none;">🔧</div>
+          <div class="exp-overlay"></div>
+          <div class="exp-cat-pill" style="background:#5500bb;">Prototyping</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">Mentors &amp; Hardware Builds</div>
+          <div class="exp-desc">Hands-on guidance as students build and test hardware prototypes.</div>
+        </div>
+      </div>
+
+      <!-- 13 — INNOVATHON 1.0 -->
+      <div class="exp-card">
+        <div class="exp-card-strip" style="background:linear-gradient(90deg,#990044,#cc4488);"></div>
+        <div class="exp-img" style="background:linear-gradient(135deg,#f0cce0,#e0a8c8);">
+          <img src="innovathon1-tourism.jpeg" alt="Innovathon 1.0 at JU" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="exp-img-bg" style="display:none;">🚀</div>
+          <div class="exp-overlay"></div>
+          <div class="exp-cat-pill" style="background:#990044;">Innovathon</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">Innovathon 1.0 @ JU</div>
+          <div class="exp-desc">Tech-Enabled Tourism, 16–17 February 2026. DYD students in action.</div>
+        </div>
+      </div>
+
+      <!-- 14 — CEO UNDER FIRE X -->
+      <div class="exp-card">
+        <div class="exp-card-strip" style="background:linear-gradient(90deg,#660022,#cc2244);"></div>
+        <div class="exp-img" style="background:linear-gradient(135deg,#f0c8cc,#e4a0a8);">
+          <img src="ceo-under-fire.jpeg" alt="CEO Under Fire X" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="exp-img-bg" style="display:none;">🏆</div>
+          <div class="exp-overlay"></div>
+          <div class="exp-cat-pill" style="background:#660022;">Competitions</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">CEO Under Fire X</div>
+          <div class="exp-desc">DYD students representing the University of Jammu at Chandigarh University.</div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
-
 <!-- PROGRAMMES OFFERED — SPLIT SELECTOR -->
 <section class="prog-section" id="programmes">
   <div class="prog-section-inner">
@@ -1826,7 +2565,7 @@ Celebrating creativity, collaboration, and innovation
 
 <script>
 /* HERO SLIDER */
-const TOTAL=12,INTERVAL=5500;
+const TOTAL=27,INTERVAL=5500;
 let current=0,autoTimer=null;
 const track=document.getElementById('slides');
 const allSlides=track.querySelectorAll('.slide');
@@ -2207,7 +2946,61 @@ document.querySelectorAll('.contact-modal a[href^="mailto:"]').forEach(function(
     window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to),'_blank','noopener');
   });
 });
+/* INNOVATHON 2.0 POPUP (v2) */
+(function(){
+  const ov=document.getElementById('ivpOverlay');
+  const open=()=>ov.classList.add('show');
+  const close=()=>ov.classList.remove('show');
 
+  window.addEventListener('load',()=>setTimeout(open,600)); // har page load par aayega
+  document.getElementById('ivpClose').addEventListener('click',close);
+  ov.addEventListener('click',e=>{if(e.target===ov)close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+
+  // Countdown to Grand Finale (17 Nov 2026, IST)
+  const target=new Date('2026-11-17T00:00:00+05:30').getTime();
+  const pad=n=>String(n).padStart(2,'0');
+  function tick(){
+    let d=Math.max(0,target-Date.now());
+    const days=Math.floor(d/864e5); d%=864e5;
+    const h=Math.floor(d/36e5);     d%=36e5;
+    const m=Math.floor(d/6e4);      d%=6e4;
+    const s=Math.floor(d/1e3);
+    document.getElementById('ivpD').textContent=pad(days);
+    document.getElementById('ivpH').textContent=pad(h);
+    document.getElementById('ivpM').textContent=pad(m);
+    document.getElementById('ivpS').textContent=pad(s);
+  }
+  tick(); setInterval(tick,1000);
+})();
+/* Registrations Closed — click/focus alert */
+document.querySelector('.ivp-closed-msg').addEventListener('click',function(){
+  alert('Registrations for Innovathon 2.0 are closed. See you at the Grand Finale on 17–18 Nov 2026!');
+});
+
+/* MOBILE MENU */
+(function(){
+  const nav=document.querySelector('.navbar'),btn=document.getElementById('navToggle');
+  if(!nav||!btn)return;
+  btn.addEventListener('click',()=>{
+    const o=nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded',o);
+  });
+  const mobile=()=>window.matchMedia('(max-width:768px)').matches;
+  document.querySelectorAll('.nav-list>li').forEach(li=>{
+    const a=li.querySelector(':scope>a');
+    if(!a||!li.querySelector(':scope>.dropdown'))return;
+    a.addEventListener('click',e=>{
+      if(!mobile())return;
+      e.preventDefault();
+      li.classList.toggle('sub-open');
+    });
+  });
+  // close menu after choosing a real link
+  document.querySelectorAll('.nav-list a[href]:not([href="#"])').forEach(a=>{
+    a.addEventListener('click',()=>{ if(mobile()) nav.classList.remove('open'); });
+  });
+})();
 </script>
 </body>
 </html>
